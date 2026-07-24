@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TravelUz | Discover the Soul of the Silk Road</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#ecf1ff",
+                    "surface-container-high": "#dee8ff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#7bd3ec",
+                    "background": "#f9f9ff",
+                    "on-secondary-container": "#745c00",
+                    "surface": "#f9f9ff",
+                    "on-surface": "#111c2d",
+                    "primary-fixed": "#afecff",
+                    "inverse-primary": "#7bd3ec",
+                    "secondary-fixed-dim": "#e9c349",
+                    "surface-tint": "#00687b",
+                    "on-primary-container": "#e3f7ff",
+                    "surface-dim": "#cfdaf2",
+                    "surface-container": "#e7eeff",
+                    "on-tertiary-fixed": "#1c1c18",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#263143",
+                    "on-background": "#111c2d",
+                    "on-tertiary-container": "#f6f3ec",
+                    "error-container": "#ffdad6",
+                    "outline": "#6e797c",
+                    "surface-variant": "#d8e3fb",
+                    "secondary-fixed": "#ffe088",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#c9c6c0",
+                    "surface-container-highest": "#d8e3fb",
+                    "surface-container-low": "#f0f3ff",
+                    "on-surface-variant": "#3e484c",
+                    "surface-bright": "#f9f9ff",
+                    "tertiary": "#575752",
+                    "on-primary-fixed-variant": "#004e5d",
+                    "secondary": "#735c00",
+                    "primary-container": "#007a91",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#241a00",
+                    "on-tertiary-fixed-variant": "#474742",
+                    "tertiary-fixed": "#e5e2db",
+                    "on-primary-fixed": "#001f27",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#bec8cc",
+                    "on-secondary-fixed-variant": "#574500",
+                    "secondary-container": "#fed65b",
+                    "primary": "#006072",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#706f6a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "base": "8px",
+                    "section-gap": "96px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { transition: none; transform: none; opacity: 1; }
+            .animate-pulse-slow { animation: none !important; }
+            .hover-lift { transition: none !important; transform: none !important; }
+        }
+        
+        .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .scroll-progress { height: 4px; background: linear-gradient(to right, #006072, #fed65b); width: 0%; transition: width 0.1s; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-icon { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom Masonry Logic */
+        .masonry-grid { columns: 1; column-gap: 1.5rem; }
+        @media (min-width: 768px) { .masonry-grid { columns: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { columns: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; }
+        
+        #loading-screen { transition: opacity 0.5s ease; }
+
+        /* Animation specific styles */
+        @keyframes pulse-custom {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 96, 114, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(0, 96, 114, 0); }
+        }
+        .animate-pulse-slow { animation: pulse-custom 3s infinite ease-in-out; }
+        
+        .hover-lift { transition: transform 0.3s ease-out; }
+        .hover-lift:hover { transform: translateY(-8px); }
+
+        #hero-particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 15;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md transition-colors duration-300">
+<!-- Loading Screen -->
+<div class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-surface-container-lowest dark:bg-inverse-surface" id="loading-screen">
+<div class="relative w-24 h-24">
+<div class="absolute inset-0 border-4 border-primary/20 rounded-full"></div>
+<div class="absolute inset-0 border-4 border-t-primary rounded-full animate-spin"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">travel_explore</span>
+</div>
+</div>
+<p class="mt-4 font-headline-sm text-headline-sm text-primary animate-pulse">TravelUz</p>
+</div>
+<!-- Scroll Progress Bar -->
+<div class="fixed top-0 left-0 w-full z-[60] h-1">
+<div class="scroll-progress" id="progress-bar"></div>
+</div>
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface/70 dark:bg-inverse-surface/70 backdrop-blur-xl shadow-sm dark:shadow-none h-20">
+<nav class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-full">
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim tracking-tight">TravelUz</div>
+<ul class="hidden md:flex gap-8 items-center">
+<li><a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 font-label-md text-label-md" href="#home">Home</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#destinations">Destinations</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#packages">Packages</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#gallery">Gallery</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#tips">Tips</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#about">About</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#contact">Contact</a></li>
+</ul>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-variant transition-colors" id="theme-toggle">
+<span class="material-symbols-outlined dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block text-primary-fixed-dim">light_mode</span>
+</button>
+<a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md hover:scale-105 transition-transform duration-200 active:scale-95 animate-pulse-slow" href="#booking">Book Now</a>
+<button class="md:hidden p-2"><span class="material-symbols-outlined">menu</span></button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden" id="home">
+<div class="absolute inset-0 z-0">
+<!-- Shader Background -->
+<div class="absolute inset-0 z-0 overflow-hidden">
+                {{DATA:ANIMATION:ANIMATION_1}}
+            </div>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/40 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center opacity-60" data-alt="A majestic wide-angle photograph of the Registan Square in Samarkand at sunset." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiKajOlL3CmuRmHYOEuMH5BcXedPcZ7HsXF-3YLAYxGBzy8I6WmJcg-6UJHnlugKTQI8UdvaoawAAgvUXgPmf_iUKTXtw8tMAyrJWlE4qbO7Y5GmUUeYsC2uAJRwXkWhhKdxCgeykfMgTtfTDFHoZ2OyJo_Sjt-3s_NXlckj3m_YOzeC4UfNFFGP68icF7cXxigJ1iPkwhWZ5tE4MAkWPfqcXf8puylIQTvKzylWSOQvXf_0gfl8fYX8WRoOJXnT88TSr6144hy5Qw')"></div>
+</div>
+<div id="hero-particles"></div>
+<div class="relative z-20 text-center px-margin-mobile max-w-4xl">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6 drop-shadow-lg">Discover the Soul of the Silk Road</h1>
+<p class="font-body-lg text-body-lg text-white/90 mb-10 max-w-2xl mx-auto drop-shadow-md">Experience the timeless beauty of Uzbekistan's historical wonders and breathtaking nature.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<a class="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-full font-label-md text-label-md hover:scale-105 transition-transform" href="#destinations">Explore Tours</a>
+<a class="bg-primary text-on-primary px-8 py-4 rounded-full font-label-md text-label-md hover:scale-105 transition-transform shadow-lg animate-pulse-slow" href="#booking">Book Now</a>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-white text-4xl">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- Destinations Bento Grid -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto" id="destinations">
+<div class="text-center mb-16 reveal">
+<span class="text-secondary font-label-md text-label-md tracking-widest uppercase">Popular Destinations</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-2">Historical Jewels of Uzbekistan</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Samarkand -->
+<div class="md:col-span-2 group relative overflow-hidden rounded-xl shadow-sm reveal hover-lift">
+<div class="h-[400px] bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHI1r7BrDB7-bvIQytnM4vx94RlFwM3o4jxtwLh4iGrK5IOr_RRxAJMaA2FOsqFlQABSf4fTybpHKF4NWmaxjgVwcghCUl3K6UHDViiZCYOiPqcVN-VyJCQbS9PZM7kitpswndrML31o1uPAukEnN8TrO1pNegRN3H-0uXhRaoWp-PH-t8B7wVpXcEQtwto3ZaynTFbTSCxHGTfIaxXFG9-VL6u3wxkxRmvZaCrv7HeB0_oijjxebmtqmAa9P7g449oDoW5FFlJhVN')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8 text-white">
+<div class="flex justify-between items-center mb-2">
+<h3 class="font-headline-sm text-headline-sm">Samarkand</h3>
+<div class="flex items-center gap-1 bg-secondary-container/20 backdrop-blur-md px-2 py-1 rounded text-secondary-fixed">
+<span class="material-symbols-outlined text-sm fill-icon">star</span>
+<span class="text-label-sm font-label-sm">5.0</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-white/80 mb-4">The Crossroads of Cultures, home to the magnificent Registan Square.</p>
+<button class="w-fit bg-white/20 hover:bg-white/40 backdrop-blur-md text-white px-6 py-2 rounded-full transition-colors border border-white/30">Learn More</button>
+</div>
+</div>
+<!-- Bukhara -->
+<div class="group relative overflow-hidden rounded-xl shadow-sm reveal hover-lift" style="transition-delay: 100ms;">
+<div class="h-[400px] bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDTGqYKZcYHJhTH06GNXWS2MvBBd31XN_twkuYP8PiF1xvBeu6VNaZkNqUzTokeUWHik9rnJSjUSJAInPvxhhi2Drr_v6FvetMiD9o5MO33qo_zZXAnshiox84c93laIxBtw5Z2iCzfPKerhTQRH4vKPiB3pOTrSCwvcAVBqgW6Gwho-RsJxzG32yUd7Xg6hj522YIWpiWR6eQ91ShUBU703nFKOkNmrNZkoV6vimqcQxbm_RwBTj4tgUOt5nPGovOJqRe-c6YTahmV')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8 text-white">
+<h3 class="font-headline-sm text-headline-sm mb-2">Bukhara</h3>
+<p class="font-body-md text-body-md text-white/80 mb-4">An open-air museum with over 140 historical monuments.</p>
+<button class="w-fit border border-white/50 text-white px-6 py-2 rounded-full hover:bg-white hover:text-primary transition-all">Learn More</button>
+</div>
+</div>
+<!-- Khiva -->
+<div class="group relative overflow-hidden rounded-xl shadow-sm reveal hover-lift">
+<div class="h-[350px] bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBAAfYhm2sIYMKTv0zlbMY1DYkFZ0gI-ZXbJYvU4XK7_x8NuIopFKgRCOkcLyhocQLCThgyluRqNr1Pn4ZjPRq5NbeKCo235jxNfACowlrvdbOD3E7Y3Hod6M4GirdMO94IJoPn5JXTewFCKNxsqMvrVcn_uyI-wuJwCsIRa914KibGUgiZB7YBMEv25KAERWxZwWgHXnTUcUWDuIO7-zlkYMy-GO9fXYX7fDKLf5fLzY7tEKaP1K1PMFmAGraCRCusmEgPQpe2cTwl')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6 text-white">
+<h4 class="font-headline-sm text-headline-sm">Khiva</h4>
+<p class="text-sm text-white/70 mb-2">The living fairy tale of the desert.</p>
+<div class="flex items-center gap-1 text-secondary-fixed mb-3">
+<span class="material-symbols-outlined text-sm fill-icon">star</span>
+<span class="text-label-sm font-label-sm">4.9</span>
+</div>
+</div>
+</div>
+<!-- Others Subgrid -->
+<div class="grid grid-cols-1 md:grid-cols-3 md:col-span-2 gap-gutter">
+<div class="group relative overflow-hidden rounded-xl shadow-sm reveal h-[350px] hover-lift" style="transition-delay: 200ms;">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDoTDoYpWiCCYZHzEAUjTQ0PbK89t6-HvdOxl6SpSPa6YUqG7hAJbpwQH42D3PMNAymQCi_R7Ac79GCTY6hKqtL_ZvYP-WOpC1It_jns0QWqOUuWJuzd_1040fyD2FUysxTvIZ_JvYRegKA-ircqv8pt8bZIgn7y6LKKux2Os50oA1f2HyQiQO8V-crrFiEdtMuEW_dzQKX9gONNtGilh4kMc6a0qt7GLXoAj73cZAsxUV05jqzwv_CqyAFiVS8JKapLJfVQgVMSXSE')"></div>
+<div class="absolute inset-0 bg-black/40 p-6 flex flex-col justify-end">
+<h4 class="text-white font-headline-sm text-headline-sm">Shahrisabz</h4>
+<p class="text-white/80 text-sm">Birthplace of Amir Timur.</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl shadow-sm reveal h-[350px] hover-lift" style="transition-delay: 300ms;">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDh_f-TlNjVnqAlmyKbOtHvvf-kWjF880QTDyu99h-5MUSLV89rs7c8jr6foyroQq25yDiXharsJWk9P9zdUV0399lIMFbkUXTNst80EScYrG4nNlefNQ81jmDvBc7CXbn69cGKtqc0YF2cAg7i6GFezsf9xWE41ecQdut0uj4GjvAQ71BKzjOHnUNzWBK23gcTj5X1EemvXjTgjjV3qVtOhpUdIqXZU3lvT2rw78JWpIrwGRv6vbL8GXQ8VezegILJBxA7-PiCKZhf')"></div>
+<div class="absolute inset-0 bg-black/40 p-6 flex flex-col justify-end">
+<h4 class="text-white font-headline-sm text-headline-sm">Chimgan</h4>
+<p class="text-white/80 text-sm">The 'Uzbek Switzerland' mountain resort.</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl shadow-sm reveal h-[350px] hover-lift" style="transition-delay: 400ms;">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmUUCgmVcoOQc06-Od6xomv_5BS2yZYGhUMOuzCGLz-8ZU5tuHui_MP73taNXGSNTw0Vymas2HEmFP2Vfu3fjnLDOQ_-aSr0xt76hOQKT5cJjTuSFYCnZOPob4rQ-u5Fk14vZ1LpAZiqL2LWkqe-btS8LZP2TI_8knofreKsZsapyOqGoBFDidGGhKFhD8NgygjbuPCvxJ9Mg3DY8mnM1Tj1yqd4LLJr4UYKAr8atXmqJC1HMYWlCbv07d5cz9SxPvj4x0kVuVUOTm')"></div>
+<div class="absolute inset-0 bg-black/40 p-6 flex flex-col justify-end">
+<h4 class="text-white font-headline-sm text-headline-sm">Aydarkul</h4>
+<p class="text-white/80 text-sm">Pristine lake in the Kyzylkum desert.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="bg-surface-container-low dark:bg-inverse-surface py-section-gap px-margin-desktop" id="about">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="reveal">
+<span class="text-secondary font-label-md text-label-md tracking-widest uppercase">Our Mission</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-4 mb-6">Preserving Heritage, Creating Memories</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg mb-8">TravelUz bridges the gap between Uzbekistan’s ancient architectural heritage and a forward-thinking digital experience.</p>
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-2">
+<p class="text-primary font-display-lg text-headline-md font-bold" data-target="5000">0+</p>
+<p class="text-on-surface-variant font-label-md text-label-md">Happy Travelers</p>
+</div>
+<div class="space-y-2">
+<p class="text-primary font-display-lg text-headline-md font-bold" data-target="300">0+</p>
+<p class="text-on-surface-variant font-label-md text-label-md">Unique Tours</p>
+</div>
+<div class="space-y-2">
+<p class="text-primary font-display-lg text-headline-md font-bold" data-target="50">0+</p>
+<p class="text-on-surface-variant font-label-md text-label-md">Luxury Hotels</p>
+</div>
+<div class="space-y-2">
+<p class="text-primary font-display-lg text-headline-md font-bold" data-target="10">0+</p>
+<p class="text-on-surface-variant font-label-md text-label-md">Years Experience</p>
+</div>
+</div>
+</div>
+<div class="relative reveal" style="transition-delay: 200ms;">
+<div class="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyi0ZhigH4i2lDsmERNGqKI1x50qY2p_0-FuFQfOtMoxKDjyYdhZ_6kZ9ffo3XnOpRD1R8v7ePmyz-3b6xiBBDXIxZ5hWip1O2WfxDlwrD7W8EYiLBYj8DwuGNMJKmS6fTTZ1BInf7zK3Ctq1LlM2D4KX2WUv8GvHHetZkL58saTBjPljIE9QaqXnaxMx2l19o_TaO0CXNPo2tfeHxEGEGXxx2V7WyrmQPLQFNLoStByHjKLKyJ2IQ4LgfjvR75LWKlIY9EDS2K4jL')"></div>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-secondary-container p-6 rounded-xl shadow-xl hidden md:block">
+<p class="text-on-secondary-container font-headline-sm text-headline-sm">"The Modern Silk Road"</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto" id="gallery">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-md text-headline-md text-on-surface">Cultural Tapestry</h2>
+<p class="text-on-surface-variant mt-4">A visual journey through the vibrant colors and landscapes of Uzbekistan.</p>
+</div>
+<div class="masonry-grid reveal">
+<div class="masonry-item group overflow-hidden rounded-lg hover-lift">
+<img class="w-full transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3X8mNnTOv__-dsgq3FI6HYmGBVdIjx6dcbf_xdt1t8RqsbhsHRkvwHEBjz5fN0RnMw3q4G7jCjMJ7YmWpF4S_qiSEE278-6BajLapn-s9VVDqNfFYMzp3uW-w0xwkQzlZT6iAqb8Vq_BAeoO9jEplJxOkF-NyAEMwaS5WSZtTE8QNGUzoZ1kv-HywUFtTgCZbdIoDiwWtHVjgr3y79ygHcSmnNmy2z1r7j-NtRs_HV5l7AUKqYmRJzn1D90pnSn6eMrW7HyV71d-G"/>
+</div>
+<div class="masonry-item group overflow-hidden rounded-lg hover-lift">
+<img class="w-full transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7gUIvb91cY1gHjZXleqMKAtnS0cyvNCM2EdG7iZZ9aZkUWCZtgmJfAtfjo0d_c7NiZuV2qENgx5eK0GQTF0VR0frdVQRybqV32uS4ZwONqNZ0eivyITsnA1FdOVwtLHWDAQIthPceRpJlmeHghkSupHB5_KkKNEoPLgwEgML3jzJBWY-lnQtAucpW0OynACrfxpdLz3goUWUluReTb9405p9Aa28uc2Sc4xGBgPpQDkm1e5tO6DKcAw9Qw2bOLXO4Oa9oYqybPZVA"/>
+</div>
+<div class="masonry-item group overflow-hidden rounded-lg hover-lift">
+<img class="w-full transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATovuK5PxkBpg5TxMIPZjLK0PLher7och4sRfGtrXUEQP_BUrLT66e37NeR3_OwRze4YZWCP6gq-maqgKgpfJpO8gBRNDnxGAgQFjZ1VvSgT6cp4y_peaLleGXkyBnuZGkqtJ3IKI8zVoMhuwixtebIAcBAwZ-La4YX5cxA6EFnRIxhRO4Cy6h-X5gzJskS6F61D4GaaxgIz-JzwhSUGOxnDX66xsLXd0aAVkBvDV0ourF8aZTnmdaAY2SV-ZMk8qJP68wBhGE3BwA"/>
+</div>
+<div class="masonry-item group overflow-hidden rounded-lg hover-lift">
+<img class="w-full transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdi7C6OgxoqArAnV9Nb6HkZQyYEFwtvCRIBgzOQf9PVaEcxsKyTzClO8P3cDD7jbJfDa__HavaN_CQIjploVxmg-0F0YEk0Z4GGOXwDLjVKLZFfiD75X8ZW8DxYy-G499OkF_SEotnuhpW28ZE-0yvwLaloGsAlPjIzCl2VtYeg3fWp-VuimQBdEy9WLvVVgPpj55RJoRHkA0Zn9e0rm0AFbLFGKqNLo6aos_XXvldJEgMV8X8qeWNjuaWMOEJA98hlr-nreFk-nIa"/>
+</div>
+</div>
+</section>
+<!-- Tour Packages -->
+<section class="bg-surface-container py-section-gap px-margin-desktop" id="packages">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-md text-headline-md text-on-surface">Curated Itineraries</h2>
+<p class="text-on-surface-variant mt-2">Choose your perfect adventure across the Silk Road.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest dark:bg-inverse-surface p-8 rounded-2xl shadow-sm flex flex-col border border-outline-variant/30 reveal hover-lift">
+<div class="text-primary font-bold text-xl mb-2">Samarkand Express</div>
+<div class="flex items-baseline gap-1 mb-6"><span class="text-3xl font-display-lg font-bold">$120</span><span class="text-on-surface-variant">/ 2 days</span></div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span><span class="text-sm">Registan Square Tour</span></li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span><span class="text-sm">Bazaar Tasting</span></li>
+</ul>
+<a class="block text-center py-3 rounded-lg border-2 border-primary text-primary font-label-md hover:bg-primary hover:text-white transition-colors animate-pulse-slow" href="#booking">Book Now</a>
+</div>
+<div class="bg-surface-container-lowest dark:bg-inverse-surface p-8 rounded-2xl shadow-xl flex flex-col border-2 border-primary reveal hover-lift" style="transition-delay: 100ms;">
+<div class="bg-secondary-container text-on-secondary-container w-fit px-3 py-1 rounded text-xs font-bold mb-4">MOST POPULAR</div>
+<div class="text-primary font-bold text-xl mb-2">Bukhara Legacy</div>
+<div class="flex items-baseline gap-1 mb-6"><span class="text-3xl font-display-lg font-bold">$180</span><span class="text-on-surface-variant">/ 3 days</span></div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span><span class="text-sm">Ark Fortress Access</span></li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span><span class="text-sm">Po-i-Kalyan Complex</span></li>
+</ul>
+<a class="block text-center py-3 rounded-lg bg-primary text-on-primary font-label-md hover:opacity-90 transition-opacity animate-pulse-slow" href="#booking">Book Now</a>
+</div>
+<!-- khiva and golden ring omitted for brevity but would follow same pattern -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface p-8 rounded-2xl shadow-sm flex flex-col border border-outline-variant/30 reveal hover-lift" style="transition-delay: 200ms;">
+<div class="text-primary font-bold text-xl mb-2">Khiva Secret</div>
+<div class="flex items-baseline gap-1 mb-6"><span class="text-3xl font-display-lg font-bold">$160</span><span class="text-on-surface-variant">/ 2 days</span></div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span><span class="text-sm">Itchan Kala Tour</span></li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span><span class="text-sm">Minaret Climb</span></li>
+</ul>
+<a class="block text-center py-3 rounded-lg border-2 border-primary text-primary font-label-md hover:bg-primary hover:text-white transition-colors animate-pulse-slow" href="#booking">Book Now</a>
+</div>
+<div class="bg-surface-container-lowest dark:bg-inverse-surface p-8 rounded-2xl shadow-sm flex flex-col border border-outline-variant/30 reveal hover-lift" style="transition-delay: 300ms;">
+<div class="text-primary font-bold text-xl mb-2">Golden Ring</div>
+<div class="flex items-baseline gap-1 mb-6"><span class="text-3xl font-display-lg font-bold">$450</span><span class="text-on-surface-variant">/ 5 days</span></div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span><span class="text-sm">All 3 Historic Cities</span></li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span><span class="text-sm">Domestic Flights</span></li>
+</ul>
+<a class="block text-center py-3 rounded-lg border-2 border-primary text-primary font-label-md hover:bg-primary hover:text-white transition-colors animate-pulse-slow" href="#booking">Book Now</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Travel Tips -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto" id="tips">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-md text-headline-md">Essential Travel Tips</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+<div class="p-6 bg-surface dark:bg-inverse-surface rounded-xl border border-outline-variant hover:border-secondary transition-colors group hover-lift">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2 text-on-surface">Best Seasons</h3>
+<p class="text-sm text-on-surface-variant">Spring and Autumn offer the most pleasant weather for exploring.</p>
+</div>
+<div class="p-6 bg-surface dark:bg-inverse-surface rounded-xl border border-outline-variant hover:border-secondary transition-colors group hover-lift">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2 text-on-surface">Local Food</h3>
+<p class="text-sm text-on-surface-variant">Don't miss the legendary Plov and freshly baked bread from Samarkand.</p>
+</div>
+<div class="p-6 bg-surface dark:bg-inverse-surface rounded-xl border border-outline-variant hover:border-secondary transition-colors group hover-lift">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">health_and_safety</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2 text-on-surface">Safety</h3>
+<p class="text-sm text-on-surface-variant">Uzbekistan is one of the safest countries in the world for tourists.</p>
+</div>
+</div>
+</section>
+<!-- Booking Form -->
+<section class="py-section-gap bg-surface-container-high dark:bg-inverse-surface overflow-hidden relative" id="booking">
+<div class="max-w-container-max mx-auto px-margin-desktop relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="reveal">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6">Plan Your Dream Journey</h2>
+<p class="text-lg mb-8 opacity-80">Fill out the form and our travel experts will get back to you within 24 hours.</p>
+</div>
+<div class="bg-white dark:bg-surface-container p-8 md:p-10 rounded-2xl shadow-2xl reveal hover-lift" style="transition-delay: 200ms;">
+<form class="space-y-6" id="booking-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-bold">Full Name</label>
+<input class="w-full bg-surface-container-low border-b-2 border-primary/20 focus:border-primary border-t-0 border-l-0 border-r-0 px-0 py-3 outline-none" placeholder="John Doe" required="" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold">Phone Number</label>
+<input class="w-full bg-surface-container-low border-b-2 border-primary/20 focus:border-primary border-t-0 border-l-0 border-r-0 px-0 py-3 outline-none" placeholder="+998 -- --- -- --" required="" type="tel"/>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold hover:scale-[1.02] transition-transform shadow-lg animate-pulse-slow" type="submit">Book My Tour</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto px-margin-desktop py-section-gap">
+<div class="space-y-6">
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">TravelUz</div>
+<p class="text-on-surface-variant font-body-md text-body-md">Your gateway to the majestic world of the Silk Road.</p>
+</div>
+<div>
+<h4 class="font-bold mb-6">Quick Links</h4>
+<ul class="space-y-4 font-body-md text-body-md">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">Popular Packages</h4>
+<ul class="space-y-4 font-body-md text-body-md">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Samarkand Cultural</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Bukhara Heritage</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">Contact Info</h4>
+<ul class="space-y-4 text-on-surface-variant">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm">location_on</span> 12 Amir Timur St, Tashkent</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm">call</span> +998 71 200 00 00</li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 text-center text-on-surface-variant text-sm">
+        © 2024 TravelUz. All rights reserved. Discover the Silk Road.
+    </div>
+</footer>
+<!-- Back to Top FAB -->
+<button class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center opacity-0 translate-y-10 transition-all z-40" id="back-to-top">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+<script>
+    // Particle Effect
+    const createParticles = () => {
+        const container = document.getElementById('hero-particles');
+        const particleCount = 40;
+        
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            const size = Math.random() * 3 + 1;
+            
+            particle.style.position = 'absolute';
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.background = 'rgba(255, 255, 255, 0.4)';
+            particle.style.borderRadius = '50%';
+            particle.style.top = `${Math.random() * 100}%`;
+            particle.style.left = `${Math.random() * 100}%`;
+            
+            const duration = Math.random() * 15 + 10;
+            const delay = Math.random() * 5;
+            
+            particle.animate([
+                { transform: 'translateY(0) translateX(0)', opacity: 0 },
+                { opacity: 0.8, offset: 0.1 },
+                { transform: `translateY(-${Math.random() * 100 + 50}px) translateX(${Math.random() * 50 - 25}px)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                delay: delay * 1000,
+                iterations: Infinity,
+                easing: 'ease-in-out'
+            });
+            
+            container.appendChild(particle);
+        }
+    };
+
+    // Loading Screen
+    window.addEventListener('load', () => {
+        const loader = document.getElementById('loading-screen');
+        createParticles();
+        setTimeout(() => {
+            loader.style.opacity = '0';
+            setTimeout(() => loader.remove(), 500);
+        }, 1000);
+    });
+
+    // Scroll Progress & Header
+    window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("progress-bar").style.width = scrolled + "%";
+
+        const fab = document.getElementById('back-to-top');
+        if (winScroll > 300) {
+            fab.classList.remove('opacity-0', 'translate-y-10');
+            fab.classList.add('opacity-100', 'translate-y-0');
+        } else {
+            fab.classList.add('opacity-0', 'translate-y-10');
+            fab.classList.remove('opacity-100', 'translate-y-0');
+        }
+    });
+
+    document.getElementById('back-to-top').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Reveal Animations
+    const observerOptions = { threshold: 0.15 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                const counters = entry.target.querySelectorAll('[data-target]');
+                counters.forEach(counter => animateCounter(counter));
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Counter Animation
+    function animateCounter(el) {
+        if (el.dataset.animated === 'true') return;
+        const target = +el.getAttribute('data-target');
+        const speed = 200;
+        const updateCount = () => {
+            const count = +el.innerText.replace('+', '');
+            const inc = target / speed;
+            if (count < target) {
+                el.innerText = Math.ceil(count + inc) + '+';
+                setTimeout(updateCount, 1);
+            } else {
+                el.innerText = target + '+';
+            }
+        };
+        el.dataset.animated = 'true';
+        updateCount();
+    }
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    }
+
+    // Form Action
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Booking request received!');
+    });
+</script>
+</body></html>
